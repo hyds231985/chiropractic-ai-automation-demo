@@ -46,8 +46,23 @@ export default function LeadIntakePage() {
     setLoading(true)
     setResult(null)
     setSubmitted(false)
-    await new Promise((r) => setTimeout(r, 1800))
-    setResult(generateLeadResponse(form.name, form.phone, form.symptoms))
+    await fetch(
+  "https://hook.us2.make.com/eeg4y317x3fnimoyp6821xzoeor56dls",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name: form.name,
+      phone: form.phone,
+      symptoms: form.symptoms,
+      submittedAt: new Date().toISOString(),
+    }),
+  }
+)
+
+setResult(generateLeadResponse(form.name, form.phone, form.symptoms))
     setLoading(false)
     setSubmitted(true)
   }
